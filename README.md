@@ -1,10 +1,10 @@
 # Amazon India Sales Dashboard
 
-**Student** Nitturu Sreejitha · **Tool** Microsoft Excel · **Period** 1 January 2024 to 30 August 2026
+Nitturu Sreejitha | Microsoft Excel
 
 ## Project overview
 
-How much recorded order value reached delivery, which products drove those sales, and where should management focus attention? The overview puts delivered sales and profit beside the status of every order. The detailed dashboard breaks those figures down by month, category, product, payment method, fulfillment method and shipping state.
+I built this Excel dashboard to see which products, categories and states contributed the most to Amazon India’s delivered sales. One choice I made was how to count orders. I used all 10,000 orders to calculate return and cancellation rates, but only the 8,147 delivered orders to calculate sales, profit and units sold.
 
 ![Amazon India dashboard overview](screenshots/dashboard.png)
 
@@ -12,46 +12,56 @@ How much recorded order value reached delivery, which products drove those sales
 
 ## Dataset and preparation
 
-The source contains 10,000 order records and 13 fields across five categories, 25 products and ten shipping states. Each row has an order ID, order date, product and category, quantity, unit price, discount, sales, profit, payment method, fulfillment method, order status and shipping state.
+The dataset has 10,000 orders from 1 January 2024 to 30 August 2026. It has 13 columns covering order details, sales, profit, payment, fulfillment and shipping. The orders span 25 products across five categories and were shipped to ten states.
+- I checked for blank cells and duplicate order IDs. All 13 columns were filled in, and each order ID appeared only once, so I could count each row as one order.
+- I kept the sales and profit figures as given. I used Analysis_Date to store the order date in Excel’s date format and Month to group orders for the monthly chart. The original dataset is in the data folder.
+- I counted all 10,000 orders when calculating return and cancellation rates. For sales, profit and units sold, I used only the 8,147 orders marked as delivered.
 
-- Checked the 13 source fields for missing entries and counted unique order IDs. All 10,000 IDs are distinct and all source fields are populated. Each row therefore contributes one order.
-- Used the original sales and profit amounts. The workbook's Analysis_Date field represents the order date as an Excel date, and Month groups it by the first day of its calendar month. The original dataset is included separately.
-- Counted every status in order volume. Included only delivered orders in sales, profit and units to avoid treating pending shipments, returns and cancellations as completed sales.
+## How I calculated the KPIs
 
-## KPI definitions
+The category and year filters apply to all the figures below.
 
-| Measure | Calculation within the selected category and year |
+| Measure | How I calculated it |
 |---|---|
-| Delivered sales and profit | Sum of Total_Sales_INR and Profit_INR respectively, for Delivered rows |
-| Delivered profit margin | Delivered profit ÷ delivered sales |
-| Total orders | Count of order records across all statuses |
-| Delivered units | Sum of Quantity for Delivered rows |
-| Average delivered order value | Delivered sales ÷ delivered order count |
-| Status counts | Number of orders recorded as Delivered, Shipped, Returned or Cancelled |
-| Return and cancellation rates | Returned or cancelled order count, respectively, ÷ total orders |
-| Recorded order value by status | Sum of Total_Sales_INR for orders in that status |
+| Delivered sales | Added up `Total_Sales_INR` for delivered orders |
+| Delivered profit | Added up `Profit_INR` for delivered orders |
+| Delivered profit margin | Delivered profit ÷ delivered sales × 100 |
+| Total orders | Counted all orders, including shipped, returned and cancelled orders |
+| Delivered units | Added up `Quantity` for delivered orders |
+| Average delivered order value | Delivered sales ÷ number of delivered orders |
+| Orders by status | Counted how many orders were delivered, shipped, returned or cancelled |
+| Return rate | Returned orders ÷ total orders × 100 |
+| Cancellation rate | Cancelled orders ÷ total orders × 100 |
+| Order value by status | Grouped orders by status and added up `Total_Sales_INR` for each group |
 
-The overview uses ₹ crore for headline sales and profit and ₹ lakh for chart axes. One crore equals 100 lakh.
+The overview shows sales and profit totals in ₹ crore. The charts show rupee amounts in ₹ lakh (1 crore = 100 lakh).
 
 ## Key findings
 
-1. Delivered sales reached **₹12.59 crore**, with **₹2.97 crore** in profit and a **23.59% margin**. July 2024 was the highest-sales month at **₹48.73 lakh**.
-2. Electronics & Mobiles contributed **₹9.95 crore**, approximately **79.05%** of delivered sales. Laptop Backpack ranked first among individual products at **₹2.17 crore**.
-3. Of **10,000** orders, **8,147** were delivered, **868** were shipped, **485** were returned and **500** were cancelled. Returns and cancellations together affected **9.85%** of order records.
-4. UPI accounted for **₹6.34 crore**, just over half of delivered sales. Amazon FBA handled **7,054 orders** across all statuses and accounted for **₹8.72 crore** in delivered sales.
-5. Maharashtra led with **₹2.42 crore** in delivered sales, followed by Karnataka at **₹2.01 crore**. Together they accounted for approximately **35.1%** of delivered sales.
+1. Across the full period, delivered orders brought in ₹12.59 crore in sales and ₹2.97 crore in profit. The profit margin was 23.59%. July 2024 had the highest delivered sales of any month at ₹48.73 lakh.
+
+2. Nearly ₹8 out of every ₹10 in delivered sales came from Electronics & Mobiles (₹9.95 crore). Looking at individual products, Laptop Backpack had the highest sales at ₹2.17 crore.
+
+3. Of the 10,000 orders, 8,147 were delivered and 868 were still marked as shipped. Cancellations were slightly more common than returns: 500 orders were cancelled (5%) and 485 were returned (4.85%).
+
+4. Customers used UPI for just over half of delivered sales (₹6.34 crore). On the fulfillment side, Amazon FBA handled 7,054 of the 10,000 orders.
+
+5. Maharashtra had the highest delivered sales at ₹2.42 crore, followed by Karnataka at ₹2.01 crore. Together, these two states made up about 35% of delivered sales.
 
 ## Recommendations
 
-- Check stock availability for the leading electronics products before replenishment decisions. With nearly four-fifths of delivered sales in one category, a stockout there could have a material effect.
-- Examine the 500 cancellations separately from the 485 returns. Record cancellation stage and return reason so the operations team can distinguish checkout issues, fulfillment delays and product complaints.
-- Prioritize UPI checkout monitoring and review FBA capacity in Maharashtra and Karnataka. Compare payment failures and delivery times by state before committing additional resources.
+- Electronics & Mobiles made up 79.05% of delivered sales. I’d check units sold for the leading products in this category before deciding what to restock. A high sales value can also come from a higher price per item.
+- I’d look into the 500 cancellations and 485 returns separately. For cancellations, I’d want to know when customers cancelled. For returns, I’d check whether customers gave the same reason for a particular product.
 
 ## How to use the dashboard
 
-Open **Overview** for six KPI cards and six charts. On **Complete Dashboard**, change **Category** in C5 and **Year** in K5. Both tabs recalculate from the same filtered figures. For example, selecting Electronics & Mobiles with All years gives ₹9.95 crore in delivered sales. Restore All Categories and All years for the full-period view.
+1. Open the workbook in Excel and start on the Overview tab. It shows six key figures and six charts.
+2. To filter the results, go to the Complete Dashboard tab. Choose a category in cell C5 and a year in cell K5. Both tabs update when you change either filter.
+3. Try selecting Electronics & Mobiles and leaving the year on All years. The Overview tab should show ₹9.95 crore in delivered sales. To see the full dataset again, select All Categories and All years.
 
-Scroll down Complete Dashboard for category sales, profit and units, the top ten products, returns and cancellations, payment methods, fulfillment methods and state results. Orders contains the working rows. Calculations contains the formulas. Summary and Dashboard preserve the earlier pivot analysis.
+Scroll down the Complete Dashboard tab to see sales, profit and units by category, the top ten products by delivered sales, and the number of returns and cancellations. Further down, you can compare payment methods, fulfillment methods and sales by state.
+
+To check a figure yourself, open Orders for the individual order records or Calculations for the formulas. The Summary and Dashboard tabs show my earlier work with pivot tables and charts.
 
 ## Limitations
 
